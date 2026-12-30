@@ -1,0 +1,31 @@
+
+# virtual environment
+.venv/
+
+# python cache files
+__pycache__/
+*.pyc
+
+# environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# local database files
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# testing and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
+test-results/
+playwright-report/
+
+# log files
+*.log
+
+# mac system files
+.DS_Store
