@@ -1,6 +1,6 @@
 from flask import Flask
 from config import Config
-from extensions import db, csrf, limiter
+from extensions import db, csrf, limiter, login_manager
 
 
 # create and configure the flask application
@@ -20,13 +20,25 @@ def create_app(test_config=None):
 
     # connect the database extension
     db.init_app(app)
+
     # enable csrf protection
     csrf.init_app(app)
-    # register authentication routes
+
     # enable rate limiting
     limiter.init_app(app)
+
+    # configure the login manager
+    login_manager.init_app(app)
+    login_manager.login_view = "auth.login"
+    login_manager.login_message = "Please log in to access this page."
+
+    # register authentication routes
     from auth import auth
     app.register_blueprint(auth)
+
+    # register student portal routes
+    from student_portal import student_portal
+    app.register_blueprint(student_portal)
 
     # temporary homepage
     @app.get("/")

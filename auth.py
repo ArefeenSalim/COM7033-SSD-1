@@ -1,14 +1,28 @@
-from flask import Blueprint, render_template, redirect, url_for, flash
+from flask import Blueprint, render_template, redirect, url_for, flash, session
+from flask_login import login_user, current_user
 from sqlalchemy import update
 from sqlalchemy.exc import IntegrityError
-from extensions import db, limiter
-from forms import RegistrationForm
+from extensions import db, limiter, login_manager
+from forms import RegistrationForm, LoginForm
 from students import ApprovedStudent
 from users import User, utc_now
 
 
 # authentication routes
 auth = Blueprint("auth", __name__)
+# load the authenticated user from the database
+@login_manager.user_loader
+def load_user(user_id):
+
+    try:
+        user = db.session.get(User, int(user_id))
+    except (ValueError, TypeError):
+        return None
+
+    if user is None or not user.is_active:
+        return None
+
+    return user
 
 
 # student registration
@@ -91,7 +105,46 @@ def register():
             flash("Unable to complete registration.", "error")
             return render_template("register.html", form=form)
 
-        flash("Account created successfully.", "success")
-        return redirect(url_for("auth.register"))
+        flash("Account created successfully. Please log in.", "success")
+        return redirect(url_for("auth.login"))
 
     return render_template("register.html", form=form)
+# account login
+@auth.route("/login", methods=["GET", "POST"])
+@limiter.limit("5 per minute", methods=["POST"])
+def login():
+
+    if current_user.is_authenticated:
+        return redirect(url_for("home"))
+
+    form = LoginForm()
+
+    if form.validate_on_submit():
+
+        # normalise the email address
+        email = form.email.data.strip().lower()
+
+        # find the user account
+        user = User.query.filter_by(email=email).first()
+
+        # verify the account and password
+        if (
+            user is None
+            or not user.check_password(form.password.data)
+            or not user.is_active
+        ):
+            flash("Invalid email or password.", "error")
+            return render_template("login.html", form=form)
+
+        # clear the previous session
+        session.clear()
+
+        # create an authenticated session
+        login_user(user, remember=False)
+        session.permanent = True
+
+        flash("Login successful.", "success")
+
+        return redirect(url_for("home"))
+
+    return render_template("login.html", form=form)

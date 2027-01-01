@@ -78,3 +78,45 @@ class RegistrationForm(FlaskForm):
     )
 
     submit = SubmitField("Register")
+
+# login form for students, staff and administrators
+class LoginForm(FlaskForm):
+
+    email = StringField(
+        "Email address",
+        validators=[
+            DataRequired(),
+            Length(max=254)
+        ]
+    )
+
+    password = PasswordField(
+        "Password",
+        validators=[
+            DataRequired(),
+            Length(max=128)
+        ]
+    )
+
+    submit = SubmitField("Login")
+
+# login form for students, staff and administrators
+class LoginForm(FlaskForm):
+
+    email = StringField(
+        "Email address",
+        validators=[
+            DataRequired(),
+            Length(max=254)
+        ]
+    )
+
+    password = PasswordField(
+        "Password",
+        validators=[
+            DataRequired(),
+            Length(max=128)
+        ]
+    )
+
+    submit = SubmitField("Login")

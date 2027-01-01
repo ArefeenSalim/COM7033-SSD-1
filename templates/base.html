@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Student Support Portal{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="portal-body">
+
+    <!-- navigation bar -->
+    <header class="portal-header">
+
+        <div class="portal-brand">
+            Student Support Portal
+        </div>
+
+        <nav class="portal-nav" aria-label="Main navigation">
+
+            {% block navigation %}
+            {% endblock %}
+
+        </nav>
+
+    </header>
+
+    <!-- main page content -->
+    <main class="portal-content">
+
+        <!-- display messages -->
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+            <p class="message {{ category }}" role="status">
+                {{ message }}
+            </p>
+        {% endfor %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <!-- footer -->
+    <footer class="portal-footer">
+        <p>Student Support Case Management System</p>
+    </footer>
+
+</body>
+
+</html>

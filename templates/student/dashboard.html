@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block navigation %}
+
+    <a href="{{ url_for('student_portal.dashboard') }}">Dashboard</a>
+    <span>My Requests</span>
+    <span>My Profile</span>
+
+{% endblock %}
+
+{% block content %}
+
+    <!-- welcome section -->
+    <section class="welcome-section">
+        <h1>Welcome, {{ current_user.full_name }}</h1>
+        <p>Manage your support requests and access university support services.</p>
+    </section>
+
+    <!-- request statistics -->
+    <section class="dashboard-stats">
+
+        <div class="stat-card">
+            <h3>Total Requests</h3>
+            <p>{{ total_requests }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>New Requests</h3>
+            <p>{{ new_requests }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>In Progress</h3>
+            <p>{{ in_progress_requests }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Closed Requests</h3>
+            <p>{{ closed_requests }}</p>
+        </div>
+
+    </section>
+
+    <!-- submit a support request -->
+    <section class="dashboard-panel">
+
+        <h2>Need Support?</h2>
+
+        <p>Submit a support request to the university student support team.</p>
+
+        <button class="button dashboard-button" disabled>
+            Submit a Support Request
+        </button>
+
+    </section>
+
+    <!-- recent support requests -->
+    <section class="dashboard-panel">
+
+        <h2>Recent Support Requests</h2>
+
+        <p class="empty-message">You have no support requests yet.</p>
+
+    </section>
+
+{% endblock %}
