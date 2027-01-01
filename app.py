@@ -1,6 +1,6 @@
 from flask import Flask
 from config import Config
-from extensions import db
+from extensions import db, csrf, limiter
 
 
 # create and configure the flask application
@@ -20,6 +20,13 @@ def create_app(test_config=None):
 
     # connect the database extension
     db.init_app(app)
+    # enable csrf protection
+    csrf.init_app(app)
+    # register authentication routes
+    # enable rate limiting
+    limiter.init_app(app)
+    from auth import auth
+    app.register_blueprint(auth)
 
     # temporary homepage
     @app.get("/")

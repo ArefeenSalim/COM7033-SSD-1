@@ -1,0 +1,79 @@
+/* general page styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333333;
+    margin: 0;
+    padding: 20px;
+}
+
+/* registration container */
+.container {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+}
+
+/* headings */
+h1 {
+    font-size: 24px;
+    color: #263e59;
+    text-align: center;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+/* form fields */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #aaaaaa;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: 2px solid #263e59;
+}
+
+/* submit button */
+.button {
+    background-color: #263e59;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #354f70;
+}
+
+/* feedback messages */
+.error {
+    color: #b00020;
+    font-size: 14px;
+}
+
+.success {
+    color: #176b35;
+}
+
+.hint {
+    font-size: 14px;
+    color: #555555;
+}

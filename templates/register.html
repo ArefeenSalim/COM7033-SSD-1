@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Student Support Portal</h1>
+        <h2>Student Registration</h2>
+
+        <p>Enter your student details to create an account.</p>
+
+        <!-- display messages -->
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+            <p class="message {{ category }}" role="status">{{ message }}</p>
+        {% endfor %}
+
+        <form method="POST" action="{{ url_for('auth.register') }}">
+
+            <!-- csrf token -->
+            {{ form.hidden_tag() }}
+
+            <!-- registration fields -->
+            {% for field in [
+                form.full_name,
+                form.student_id,
+                form.email,
+                form.course,
+                form.registration_code,
+                form.password,
+                form.confirm_password
+            ] %}
+
+                <div class="form-group">
+
+                    {{ field.label }}
+                    {{ field() }}
+
+                    {% for error in field.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <p class="hint">
+                Your password must be between 15 and 128 characters.
+            </p>
+
+            {{ form.submit(class="button") }}
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>
