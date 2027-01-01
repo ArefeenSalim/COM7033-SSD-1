@@ -4,11 +4,15 @@ from extensions import db
 
 
 # create and configure the flask application
-def create_app():
+def create_app(test_config=None):
     app = Flask(__name__)
 
     # load application configuration
     app.config.from_object(Config)
+
+    # override configuration when running tests
+    if test_config is not None:
+        app.config.update(test_config)
 
     # prevent startup without a secret key
     if not app.config["SECRET_KEY"]:
